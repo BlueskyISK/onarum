@@ -4,17 +4,87 @@
 
 # Onarum (온아름)
 
-**A local AI assistant that does real work on your own PC.** Chat, summarize documents, make Word, Excel
-and PowerPoint files, transcribe meetings and write code, with your files never leaving your computer.
-Onarum runs open models with its own inference engine, built to make big models fast on ordinary
-graphics cards.
+**The local AI platform that runs big models fast on ordinary PCs.** Onarum is built on its own
+inference engine. On a laptop with a 6 GB graphics card and the same model files, it writes up to
+4 times faster than ollama, and after a restart it continues a long-document conversation in about
+2 seconds instead of minutes. On top of the
+engine sits a work agent that reads your files, makes Word, Excel and PowerPoint files, transcribes and
+writes code, all on your own computer.
 
 <p align="center">
   <a href="https://github.com/BlueskyISK/onarum/releases/latest">Download</a> ·
+  <a href="#performance">Performance</a> ·
+  <a href="#what-onarum-does">What it does</a> ·
   <a href="#install">Install</a> ·
-  <a href="#why-onarum">Why Onarum</a> ·
   <a href="https://github.com/BlueskyISK/onarum/issues">Report an issue</a>
 </p>
+
+## Performance
+
+Most local AI apps slow down sharply once a model no longer fits in the graphics card's memory.
+Onarum's engine manages graphics memory, RAM and SSD as one pool, measures your PC at install, and
+places each part of the model where it runs fastest there. It also saves each conversation with its
+state, so a long document is read once, not again after every restart.
+
+### Writing speed on a 6 GB laptop GPU
+
+Laptop: i7-9750H, 24 GB RAM, GTX 1660 Ti Max-Q 6 GB. Same model files in both apps, against ollama
+0.40.21, December 8-21, 2026. Tokens per second, average of 10 chat turns.
+
+| Model (file size) | Onarum | ollama | |
+|---|---:|---:|---:|
+| Llama 3.1 8B (4.9 GB) | 38.7 | 9.5 | **4.1x** |
+| MiMo-V2.6 9B (5.6 GB) | 33.0 | 11.4 | **2.9x** |
+| Qwen4-35B-A3B (36 GB) | 24.0 | 11.6 | **2.1x** |
+| Qwen3-30B-A3B (18.6 GB) | 28.5 | 14.4 | **2.0x** |
+| Gemma 4 26B-A4B (16.9 GB) | 23.3 | 15.4 | **1.5x** |
+| gpt-oss-20b (12.1 GB) | 20.6 | 14.2 | **1.5x** |
+
+### Long documents on the same laptop
+
+Seconds until the first word of the answer (lower is better), same conditions as above.
+
+| Model | Read a 27K-token document | Continue after a restart | Same document, new chat |
+|---|---:|---:|---:|
+| Qwen4-35B-A3B | 235 vs 324 | **1.8 vs 324** | 1.7 vs 12.6 |
+| gpt-oss-20b | 191 vs 225 | **1.5 vs 224** | 1.4 vs 5.2 |
+| Qwen3-30B-A3B | 411 vs 460 | **2.0 vs 460** | 1.5 vs 1.3 |
+| Llama 3.1 8B | 369 vs 383 | **1.1 vs 393** | 0.5 vs 1.5 |
+
+Onarum first, ollama second.
+
+### All comparisons so far
+
+Each line compares Onarum and ollama on the same PC with the same model files. Faster or slower means
+a difference of 5% or more.
+
+| PC | What was compared | Onarum faster | About equal | Slower |
+|---|---|---:|---:|---:|
+| Laptop, GTX 1660 Ti 6 GB | 22 models x 8 scenes, ollama 0.40.21 (Dec 8-21) | 130 | 54 | 4 |
+| MacBook Air M2, 8 GB | 9 models, ollama 0.40.22 (Dec 16-17) | 37 | 20 | 2 |
+| Desktop, RTX 4090 24 GB | several models, ollama 0.40.26 (Dec 30) | 32 | 19 | 4 |
+| Laptop, CPU only | 5 models, ollama 0.40.21-22 (Dec 11-17) | 28 | 4 | 21 |
+
+Where we are not ahead yet: when a model fits entirely in graphics memory (such as on an RTX 4090),
+Onarum is close to ollama, and on CPU only, reading a long document for the first time is 4-11% slower.
+Both are what we are working on now. Each result was measured with the engine of that date.
+
+## What Onarum does
+
+- **A work agent, not just a chat.** Give it a goal: it plans the steps, reads your files and the
+  web, and saves Word, Excel and PowerPoint files with sources. It always asks before overwriting,
+  deleting, sending or installing anything, and every report ends with a record of the files it
+  actually read and made.
+- **Picks the right model for your PC.** It measures your hardware and recommends a model for chat,
+  documents, coding and light work, with the reasons, and warns you about models that are getting old.
+- **Korean documents included.** Reads HWP and HWPX as well as PDF, Word, Excel and PowerPoint, and
+  lists models that are good at Korean.
+- **More than text.** Dictation, read-aloud and image generation run on your PC too (video
+  generation is in preview).
+- **Private by default.** Your chats and files stay on your computer. Web search is off until you
+  turn it on, and then only the search words and page addresses go out, using your own search key.
+- **Works with your tools.** An ollama-style API (`/api/*`) and an OpenAI-style API (`/v1/*`) on
+  `http://127.0.0.1:11500`.
 
 ## Install
 
@@ -54,36 +124,6 @@ onarum list --all         # models you can download
 onarum run <model>        # download a model and chat
 onarum open               # open the app
 ```
-
-## Why Onarum
-
-- **Big models on ordinary graphics cards.** Onarum's engine manages graphics memory, RAM and SSD
-  as one pool and places each part of a model where it runs fastest on *your* PC. On a laptop with a
-  6 GB GTX 1660 Ti, a 30B mixture-of-experts model (an 18.6 GB file) writes at 28.5 tokens/s,
-  against 14.4 for ollama with the same file. [1]
-- **Long documents come back instantly.** A conversation over a 27,000-token document is saved
-  with its state, so after a restart the next answer starts in about 2 seconds instead of reading the
-  document again for several minutes. [1]
-- **A work agent, not just a chat.** Give it a goal: it plans the steps, reads your files and the
-  web, and saves Word, Excel and PowerPoint files with sources. It always asks before overwriting,
-  deleting, sending or installing anything, and every report ends with a record of the files it
-  actually read and made.
-- **Picks the right model for your PC.** It measures your hardware and recommends a model for chat,
-  documents, coding and light work, with the reasons, and warns you about models that are getting old.
-- **Korean documents included.** Reads HWP and HWPX as well as PDF, Word, Excel and PowerPoint, and
-  lists models that are good at Korean.
-- **More than text.** Dictation, read-aloud and image generation run on your PC too (video
-  generation is in preview).
-- **Private by default.** Your chats and files stay on your computer. Web search is off until you
-  turn it on, and then only the search words and page addresses go out, using your own search key.
-- **Works with your tools.** An ollama-style API (`/api/*`) and an OpenAI-style API (`/v1/*`) on
-  `http://127.0.0.1:11500`.
-
-[1] Measured in December 2026 on a laptop with an i7-9750H, 24 GB RAM and a GTX 1660 Ti Max-Q 6 GB,
-same model files, against ollama 0.40.21, with the engine of that time. Across all our comparisons on
-that laptop: Onarum faster in 130, about equal in 54, slower in 4. When a model fits
-entirely in graphics memory (for example on an RTX 4090), speed is close to ollama's; that is what
-we are working on now.
 
 ## System requirements
 
