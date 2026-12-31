@@ -160,5 +160,11 @@ Onarum does not include model files: each model has its own license, shown befor
 
 ## Feedback
 
+**Want a PC or model checked?** Open a [verification request](https://github.com/BlueskyISK/onarum/issues/new?template=verify-request.md)
+with the model, your graphics card, RAM and OS, and what you want to do. We test what we can on our
+own PCs and update the model list and this page. We are a small team, so we cannot buy every
+graphics card; results from your PC help a lot.
+
+
 Please open an [issue](https://github.com/BlueskyISK/onarum/issues). This repository holds releases
 only; the source code is not public.

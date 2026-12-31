@@ -151,5 +151,11 @@ onarum open               # 앱 열기
 
 ## 의견 보내기
 
+**확인해 봤으면 하는 PC나 모델이 있나요?** [검증 요청](https://github.com/BlueskyISK/onarum/issues/new?template=verify-request.md)에
+모델, 그래픽카드·RAM·운영체제, 하려는 일을 적어 주세요. 가진 PC에서 확인할 수 있는 것부터 재 보고 모델
+목록과 이 페이지를 고칩니다. 작은 팀이라 모든 그래픽카드를 사 볼 수는 없어서, 여러분 PC에서 써 본 결과가
+큰 도움이 됩니다.
+
+
 [Issues](https://github.com/BlueskyISK/onarum/issues)에 남겨 주세요. 이 저장소에는 설치 파일만 올리며 소스
 코드는 공개하지 않습니다.
