@@ -67,12 +67,13 @@ a difference of 5% or more.
 |---|---|---:|---:|---:|
 | Laptop, GTX 1660 Ti 6 GB | 22 models x 8 scenes, ollama 0.40.21 (Dec 8-21) | 130 | 54 | 4 |
 | MacBook Air M2, 8 GB | 9 models, ollama 0.40.22 (Dec 16-17) | 37 | 20 | 2 |
-| Desktop, RTX 4090 24 GB | several models, ollama 0.40.26 (Dec 30) | 32 | 19 | 4 |
+| Desktop, RTX 4090 24 GB | 5 models x 11 scenes that fit the app's context, Onarum 0.5.0 vs ollama 0.40.26 (Jan 1, 2027) | 31 | 12 | 4 |
 | Laptop, CPU only | 5 models, ollama 0.40.21-22 (Dec 12-17) | 24 | 4 | 7 |
 
 Where we are not ahead yet: when a model fits entirely in graphics memory (such as on an RTX 4090),
-Onarum is close to ollama, and on CPU only, reading a long document for the first time is 4-11% slower.
-Both are what we are working on now. Each result was measured with the engine of that date.
+the lead is smaller; plain chat speed is often about equal, and one model with a draft model (Muse
+Glimmer 1.5) is still slower in 4 scenes. On CPU only, reading a long document for the first time is
+4-11% slower. Both are what we are working on now. Each result was measured with the engine of that date.
 
 ## What Onarum does
 
