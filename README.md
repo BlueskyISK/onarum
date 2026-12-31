@@ -11,6 +11,10 @@ inference engine. On a laptop with a 6 GB graphics card and the same model files
 engine sits a work agent that reads your files, makes Word, Excel and PowerPoint files, transcribes and
 writes code, all on your own computer.
 
+> **The name.** *On* (온) is a native Korean prefix meaning "whole, all, complete". *Arum* (아름) is
+> the span of two arms held in a circle, and what they can hold, as in *han arum*, "an armful". Together:
+> everything, held in your arms. Abundance, embrace, room for plenty.
+
 <p align="center">
   <a href="https://github.com/BlueskyISK/onarum/releases/latest">Download</a> ·
   <a href="#performance">Performance</a> ·
