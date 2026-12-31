@@ -101,8 +101,17 @@ Excel·PowerPoint 파일을 만들고, 받아쓰고, 코드를 씁니다. 모두
 curl -fsSL -o "%TEMP%\onarum-install.ps1" https://github.com/BlueskyISK/onarum/releases/latest/download/install.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File "%TEMP%\onarum-install.ps1"
 ```
 
-서명하지 않은 베타라서 직접 설치할 때 "Windows의 PC 보호" 창이 나올 수 있습니다(**추가 정보 → 실행**).
-앱 안의 업데이트에서는 나오지 않습니다.
+**"Windows의 PC 보호" 창이 나오면?** 설치 파일에 아직 코드 서명이 없어서 처음 실행할 때 Windows
+SmartScreen이 막을 수 있습니다. **추가 정보**를 누른 뒤 **실행**을 누르세요. 앱 안의 업데이트에서는 나오지
+않습니다.
+
+받은 파일이 원본인지 확인하려면, 같은 릴리스 페이지의 `SHA256SUMS.txt`에 적힌 값과 비교하세요:
+
+```bat
+certutil -hashfile OnarumSetup-<버전>.exe SHA256
+```
+
+(macOS·Linux: `shasum -a 256 <파일>`.) 한 줄 명령 설치는 이 확인을 알아서 합니다.
 
 ### macOS · Linux
 

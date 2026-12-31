@@ -109,8 +109,18 @@ Or from Command Prompt:
 curl -fsSL -o "%TEMP%\onarum-install.ps1" https://github.com/BlueskyISK/onarum/releases/latest/download/install.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File "%TEMP%\onarum-install.ps1"
 ```
 
-This is an unsigned beta, so Windows may show "Windows protected your PC" on a direct install
-(**More info → Run anyway**). In-app updates do not show it.
+**"Windows protected your PC"?** Onarum's installer is not code-signed yet, so Windows SmartScreen
+may stop it the first time. Click **More info**, then **Run anyway**. In-app updates do not show
+this.
+
+To check that your download is the original, compare its SHA-256 with `SHA256SUMS.txt` on the same
+release page:
+
+```bat
+certutil -hashfile OnarumSetup-<version>.exe SHA256
+```
+
+(macOS/Linux: `shasum -a 256 <file>`.) The one-line installers check this for you.
 
 ### macOS and Linux
 
