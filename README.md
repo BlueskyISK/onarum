@@ -63,7 +63,7 @@ a difference of 5% or more.
 | Laptop, GTX 1660 Ti 6 GB | 22 models x 8 scenes, ollama 0.40.21 (Dec 8-21) | 130 | 54 | 4 |
 | MacBook Air M2, 8 GB | 9 models, ollama 0.40.22 (Dec 16-17) | 37 | 20 | 2 |
 | Desktop, RTX 4090 24 GB | several models, ollama 0.40.26 (Dec 30) | 32 | 19 | 4 |
-| Laptop, CPU only | 5 models, ollama 0.40.21-22 (Dec 11-17) | 28 | 4 | 21 |
+| Laptop, CPU only | 5 models, ollama 0.40.21-22 (Dec 12-17) | 24 | 4 | 7 |
 
 Where we are not ahead yet: when a model fits entirely in graphics memory (such as on an RTX 4090),
 Onarum is close to ollama, and on CPU only, reading a long document for the first time is 4-11% slower.
