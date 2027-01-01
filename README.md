@@ -83,6 +83,10 @@ Glimmer 1.5) is still slower in 4 scenes. On CPU only, reading a long document f
 
 ## What Onarum does
 
+**26 chat models, ready to download.** Of the 26 chat models you can download in the app, we ran and
+tuned 25 on our own laptop, desktop and Mac (24 of them compared with ollama on the same files). The
+app also offers 9 specialist models for dictation, read-aloud, images, video and reading documents.
+
 - **A work agent, not just a chat.** Give it a goal: it plans the steps, reads your files and the
   web, and saves Word, Excel and PowerPoint files with sources. It always asks before overwriting,
   deleting, sending or installing anything, and every report ends with a record of the files it
