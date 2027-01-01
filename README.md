@@ -6,8 +6,8 @@
 
 **The local AI platform that runs big models fast on ordinary PCs.** Onarum is built on its own
 inference engine. On a laptop with a 6 GB graphics card and the same model files, it writes up to
-4 times faster than ollama, and after a restart it continues a long-document conversation in about
-2 seconds instead of minutes. On top of the
+3.8 times faster than ollama, and after a restart it continues a long-document conversation in
+1 second where ollama takes 393 (Llama 3.1 8B, 27K-token document). On top of the
 engine sits a work agent that reads your files, makes Word, Excel and PowerPoint files, transcribes and
 writes code, all on your own computer.
 
@@ -33,30 +33,36 @@ state, so a long document is read once, not again after every restart.
 
 ### Writing speed on a 6 GB laptop GPU
 
-Laptop: i7-9750H, 24 GB RAM, GTX 1660 Ti Max-Q 6 GB. Same model files in both apps, against ollama
-0.40.21, December 8-21, 2026. Tokens per second, average of 10 chat turns.
+Laptop: i7-9750H, 24 GB RAM, GTX 1660 Ti Max-Q 6 GB. Same model files in both apps, Onarum 0.5.0's
+engine against ollama 0.40.26, December 31, 2026 - January 1, 2027. Tokens per second, average of 10
+chat turns.
 
 | Model (file size) | Onarum | ollama | |
 |---|---:|---:|---:|
-| Llama 3.1 8B (4.9 GB) | 38.7 | 9.5 | **4.1x** |
-| MiMo-V2.6 9B (5.6 GB) | 33.0 | 11.4 | **2.9x** |
-| Qwen4-35B-A3B (36 GB) | 24.0 | 11.6 | **2.1x** |
-| Qwen3-30B-A3B (18.6 GB) | 28.5 | 14.4 | **2.0x** |
-| Gemma 4 26B-A4B (16.9 GB) | 23.3 | 15.4 | **1.5x** |
-| gpt-oss-20b (12.1 GB) | 20.6 | 14.2 | **1.5x** |
+| Llama 3.1 8B (4.9 GB) | 37.3 | 9.8 | **3.8x** |
+| MiMo-V2.6 9B (5.6 GB) | 35.6 | 12.7 | **2.8x** |
+| Qwen4-35B-A3B (36 GB) | 27.5 | 11.7 | **2.4x** |
+| Qwen3-30B-A3B (18.6 GB) | 34.1 | 14.6 | **2.3x** |
+| Gemma 4 26B-A4B (16.9 GB) | 26.6 | 15.0 | **1.8x** |
+| gpt-oss-20b (12.1 GB) | 25.5 | 15.0 | **1.7x** |
 
 ### Long documents on the same laptop
 
-Seconds until the first word of the answer (lower is better), same conditions as above.
+Seconds until the first word of the answer (lower is better), same conditions as above. Onarum first,
+ollama second; "-" means not measured.
 
 | Model | Read a 27K-token document | Continue after a restart | Same document, new chat |
 |---|---:|---:|---:|
-| Qwen4-35B-A3B | 235 vs 324 | **1.8 vs 324** | 1.7 vs 12.6 |
-| gpt-oss-20b | 191 vs 225 | **1.5 vs 224** | 1.4 vs 5.2 |
-| Qwen3-30B-A3B | 411 vs 460 | **2.0 vs 460** | 1.5 vs 1.3 |
-| Llama 3.1 8B | 369 vs 383 | **1.1 vs 393** | 0.5 vs 1.5 |
+| Llama 3.1 8B | 371 vs 384 | **1.0 vs 393** | 0.5 vs 1.5 |
+| Qwen3-30B-A3B | 405 vs 467 | **2.8 vs 467** | 1.3 vs 1.3 |
+| Gemma 4 26B-A4B | 287 vs 334 | **2.0 vs 326** | 1.3 vs 5.8 |
+| gpt-oss-20b | 186 vs 224 | 2.0 vs - | 1.3 vs - |
+| Qwen4-35B-A3B | 241 vs 258 | - | - |
+| MiMo-V2.6 9B | 249 vs 260 | - | - |
 
-Onarum first, ollama second.
+Measured with Onarum's engine given `--conv-keep-free-max 2` (the test laptop's C: drive had only
+about 7 GB free, so the default rule of keeping 20 GiB free would have removed saved conversations).
+ollama's gpt-oss-20b was measured again on January 1; its other values are from December 31.
 
 ### All comparisons so far
 
