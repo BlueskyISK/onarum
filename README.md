@@ -83,9 +83,9 @@ Glimmer 1.5) is still slower in 4 scenes. On CPU only, reading a long document f
 
 ## What Onarum does
 
-**34 chat models, ready to download.** Of the 34 chat models you can download in the app, we ran and
-tuned 33 on our own laptop, desktop and Mac (30 of them compared with ollama on the same files). The
-app also offers 2 translation models and 12 specialist models for dictation, read-aloud, images,
+**35 chat models, ready to download.** Of the 35 chat models you can download in the app, we ran and
+tuned 34 on our own laptop, desktop and Mac (31 of them compared with ollama on the same files). The
+app also offers 2 translation models and 13 specialist models for dictation, read-aloud, images,
 video, reading documents and searching your documents. [See every model](#models-you-can-download).
 
 - **A work agent, not just a chat.** Give it a goal: it plans the steps, reads your files and the
@@ -111,9 +111,9 @@ video, reading documents and searching your documents. [See every model](#models
 
 ## Models you can download
 
-Onarum 0.5.1, the current release. We ran and tuned 33 of the 34 chat models on our own laptop, desktop and Mac; Qwen3 30B-A3B Instruct 2507 is marked "testing" in the app. Sizes are download sizes.
+Onarum 0.5.3, the current release. We ran and tuned 34 of the 35 chat models on our own laptop, desktop and Mac; Qwen3 30B-A3B Instruct 2507 is marked "testing" in the app. Sizes are download sizes.
 
-**General chat (22)**
+**General chat (23)**
 
 | Model | Made by | Download | Released | Notes |
 |---|---|---|---|---|
@@ -129,6 +129,7 @@ Onarum 0.5.1, the current release. We ran and tuned 33 of the 34 chat models on 
 | Nemotron 3.5 Bolt E4B | NVIDIA | 6.2 GB | Oct 2026 | For laptops, natural Korean |
 | Gemma 4 12B | Google | 7.1 GB | Jun 2026 | General chat |
 | DeepSeek-R1 Distill Qwen 14B | DeepSeek | 9.0 GB | Jan 2025 | Thinking, reasoning and math |
+| Moonlight 16B-A3B | Moonshot AI | 10.5 GB | Feb 2025 | MoE, fast even on a 6 GB laptop (no tool calls) |
 | gpt-oss-20b | OpenAI | 12.1 GB | Aug 2025 | MoE, shows its reasoning separately |
 | Gemma 4 26B-A4B | Google | 16.9 GB | Mar 2026 | MoE |
 | Granite 4.2 30B | IBM | 17.7 GB | Aug 2026 | Work and tool use |
@@ -169,7 +170,7 @@ Onarum 0.5.1, the current release. We ran and tuned 33 of the 34 chat models on 
 | Hy-MT3 1.8B | Tencent | 1.4 GB | Nov 2026 | Translation only, light even without a graphics card |
 | Hy-MT3 7B | Tencent | 5.2 GB | Nov 2026 | Translation only, more accurate than 1.8B |
 
-**Dictation, read-aloud, images, video, reading and searching documents (12)**
+**Dictation, read-aloud, images, video, reading and searching documents (13)**
 
 | Model | Made by | Download | Used for |
 |---|---|---|---|
@@ -181,6 +182,7 @@ Onarum 0.5.1, the current release. We ran and tuned 33 of the 34 chat models on 
 | FLUX.2 klein 4B | Black Forest Labs | 5.3 GB | Images |
 | Z-Image-Turbo | Alibaba | 6.5 GB | Images |
 | Wan 2.2 TI2V 5B | Alibaba | 8.5 GB | Video (preview) |
+| LTX-2.5 22B (4-bit) | Lightricks | 24.6 GB | Video up to 5 s (16 GB VRAM, 32 GB RAM or more) |
 | PaddleOCR-VL 1.6 | Baidu | 1.8 GB | Reading scanned text |
 | Qwen3-VL 2B | Alibaba | 2.6 GB | Describing photos and charts |
 | BGE-M3 | BAAI | 0.63 GB | Document search |
