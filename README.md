@@ -226,15 +226,18 @@ certutil -hashfile OnarumSetup-<version>.exe SHA256
 curl -fsSL https://github.com/BlueskyISK/onarum/releases/latest/download/install.sh | sh
 ```
 
-Then `onarum open` opens the chat page in your browser. Remove it with `... | sh -s -- --uninstall`.
+Then `onarum open` opens the chat page in your browser (http://127.0.0.1:11500). Web search, reading
+documents and tasks all happen on that page. `onarum run <model>` chats right in the terminal, but
+terminal chat does not search the web. Remove Onarum with `... | sh -s -- --uninstall`.
 
 ### First steps
 
 ```sh
+onarum open               # open the app: chat, web search, documents, tasks
 onarum check              # what this PC can run, measured
 onarum list --all         # models you can download
-onarum run <model>        # download a model and chat
-onarum open               # open the app
+onarum run llama3.2:3b    # download a small model (2.0 GB) and chat in the terminal
+onarum run kanana2:3b     # the same with a small Korean model (2.2 GB)
 ```
 
 ## System requirements
