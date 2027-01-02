@@ -111,7 +111,7 @@ video, reading documents and searching your documents. [See every model](#models
 
 ## Models you can download
 
-Onarum 0.5.3, the current release. We ran and tuned 34 of the 35 chat models on our own laptop, desktop and Mac; Qwen3 30B-A3B Instruct 2507 is marked "testing" in the app. Sizes are download sizes.
+Onarum 0.5.4, the current release. We ran and tuned 34 of the 35 chat models on our own laptop, desktop and Mac; Qwen3 30B-A3B Instruct 2507 is marked "testing" in the app. Sizes are download sizes.
 
 **General chat (23)**
 
