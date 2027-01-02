@@ -85,8 +85,8 @@ Glimmer 1.5) is still slower in 4 scenes. On CPU only, reading a long document f
 
 **34 chat models, ready to download.** Of the 34 chat models you can download in the app, we ran and
 tuned 33 on our own laptop, desktop and Mac (30 of them compared with ollama on the same files). The
-app also offers 2 translation models and 11 specialist models for dictation, read-aloud, images,
-video, reading documents and searching your documents.
+app also offers 2 translation models and 12 specialist models for dictation, read-aloud, images,
+video, reading documents and searching your documents. [See every model](#models-you-can-download).
 
 - **A work agent, not just a chat.** Give it a goal: it plans the steps, reads your files and the
   web, and saves Word, Excel and PowerPoint files with sources. It always asks before overwriting,
@@ -108,6 +108,85 @@ video, reading documents and searching your documents.
   turn it on, and then only the search words and page addresses go out, using your own search key.
 - **Works with your tools.** An ollama-style API (`/api/*`) and an OpenAI-style API (`/v1/*`) on
   `http://127.0.0.1:11500`.
+
+## Models you can download
+
+Onarum 0.5.1, the current release. We ran and tuned 33 of the 34 chat models on our own laptop, desktop and Mac; Qwen3 30B-A3B Instruct 2507 is marked "testing" in the app. Sizes are download sizes.
+
+**General chat (22)**
+
+| Model | Made by | Download | Released | Notes |
+|---|---|---|---|---|
+| LFM3 1.7B | Liquid AI | 1.1 GB | Oct 2026 | Lightest, for PCs without a graphics card |
+| Llama 3.2 3B | Meta | 2.0 GB | Sep 2024 | Light, fits 8 GB Macs and PCs |
+| Phi-4-mini 3.8B | Microsoft | 2.5 GB | Feb 2025 | Light, mostly English |
+| Dory 2.0 4B | NVIDIA | 2.7 GB | Dec 2026 | Small model that thinks long; English, math, code |
+| Llama 3.1 8B | Meta | 4.9 GB | Jul 2024 | General chat |
+| Gemma 4 E4B | Google | 5.0 GB | Mar 2026 | Small, for laptops |
+| DeepSeek-R1-0528 Qwen3 8B | DeepSeek | 5.0 GB | May 2025 | Thinking, reasoning and math |
+| Granite 4.2 8B | IBM | 5.3 GB | Aug 2026 | Work and tool use, mostly English |
+| GLM-4.6V-Flash 9B | Z.ai | 6.2 GB | Dec 2025 | Thinking (text only for now) |
+| Nemotron 3.5 Bolt E4B | NVIDIA | 6.2 GB | Oct 2026 | For laptops, natural Korean |
+| Gemma 4 12B | Google | 7.1 GB | Jun 2026 | General chat |
+| DeepSeek-R1 Distill Qwen 14B | DeepSeek | 9.0 GB | Jan 2025 | Thinking, reasoning and math |
+| gpt-oss-20b | OpenAI | 12.1 GB | Aug 2025 | MoE, shows its reasoning separately |
+| Gemma 4 26B-A4B | Google | 16.9 GB | Mar 2026 | MoE |
+| Granite 4.2 30B | IBM | 17.7 GB | Aug 2026 | Work and tool use |
+| GLM-4.7-Flash | Z.ai | 18.3 GB | Jan 2026 | MoE, thinking |
+| Qwen3 30B-A3B | Alibaba | 18.6 GB | Apr 2025 | MoE, thinking, good Korean |
+| Qwen3 30B-A3B Instruct 2507 | Alibaba | 18.6 GB | Jul 2025 | Preview: non-thinking update (not measured by us) |
+| Nemotron 3.5 Lightning 30B-A3B | NVIDIA | 18.9 GB | Aug 2026 | MoE, very fast, thinking |
+| Qwen3.8 27B | Alibaba | 19.4 GB | Aug 2026 | For 24 GB cards, good Korean, thinking |
+| Nemotron 3.5 Bolt 74B-A9B | NVIDIA | 22.0 GB | Oct 2026 | Large MoE squeezed for 24 GB cards (2-bit) |
+| Qwen4 35B-A3B | Alibaba | 37.3 GB | Dec 2026 | MoE, thinking, good Korean |
+
+**Strong in Korean (7)**
+
+| Model | Made by | Download | Released | Notes |
+|---|---|---|---|---|
+| Mi:dm 2.0 Mini 2.3B | KT | 1.4 GB | Jul 2025 | Light, Korean |
+| Raon-1 nano | KRAFTON | 2.1 GB | Oct 2026 | Small, fits a 6 GB card |
+| Kanana-2 3B | Kakao | 2.2 GB | Jul 2026 | Light, Korean |
+| Mi:dm 2.0 Base 11.5B | KT | 7.0 GB | Jul 2025 | Strong Korean |
+| Kanana-2 30B-A3B | Kakao | 18.6 GB | Jan 2026 | MoE, strong Korean |
+| EXAONE 4.0 32B | LG AI Research | 19.3 GB | Jul 2025 | Strong Korean. No commercial use (research and education) |
+| Raon-1 mini | KRAFTON | 19.7 GB | Nov 2026 | MoE, fits a 24 GB card |
+
+**Coding (5)**
+
+| Model | Made by | Download | Released | Notes |
+|---|---|---|---|---|
+| Qwen2.5-Coder 7B | Alibaba | 4.7 GB | Sep 2024 | Coding, light |
+| MiMo-V2.6 9B | Xiaomi | 5.6 GB | Sep 2026 | Coding and agent work |
+| DeepSeek-Coder-V2-Lite 16B | DeepSeek | 10.4 GB | Jun 2024 | MoE, coding |
+| Muse Glimmer 1.5 30B | Meta | 15.7 GB | Dec 2026 | Coding and agents; about 2x faster with its draft model on 24 GB cards |
+| Qwen3-Coder 30B-A3B | Alibaba | 18.6 GB | Jul 2025 | Coding MoE, long code |
+
+**Translation only (2)**
+
+| Model | Made by | Download | Released | Notes |
+|---|---|---|---|---|
+| Hy-MT3 1.8B | Tencent | 1.4 GB | Nov 2026 | Translation only, light even without a graphics card |
+| Hy-MT3 7B | Tencent | 5.2 GB | Nov 2026 | Translation only, more accurate than 1.8B |
+
+**Dictation, read-aloud, images, video, reading and searching documents (12)**
+
+| Model | Made by | Download | Used for |
+|---|---|---|---|
+| Whisper large-v3-turbo (5-bit) | OpenAI | 0.57 GB | Dictation |
+| Whisper large-v3-turbo (full) | OpenAI | 1.6 GB | Dictation |
+| Whisper large-v3-turbo Korean fine-tune | Based on OpenAI | 1.6 GB | Dictation |
+| Supertonic 3 | Supertone | 0.4 GB | Read aloud |
+| Qwen3-TTS 0.6B | Alibaba | 1.3 GB | Read aloud |
+| FLUX.2 klein 4B | Black Forest Labs | 5.3 GB | Images |
+| Z-Image-Turbo | Alibaba | 6.5 GB | Images |
+| Wan 2.2 TI2V 5B | Alibaba | 8.5 GB | Video (preview) |
+| PaddleOCR-VL 1.6 | Baidu | 1.8 GB | Reading scanned text |
+| Qwen3-VL 2B | Alibaba | 2.6 GB | Describing photos and charts |
+| BGE-M3 | BAAI | 0.63 GB | Document search |
+| Qwen3-Embedding 0.6B | Alibaba | 0.64 GB | Document search |
+
+**A model that is not on the list:** if you already have its GGUF file, `onarum add <name> <file.gguf>` registers it in place (no copy) and it shows up in the chat model picker. We have not tested such models: there is no speed estimate, recommendation or license notice, and a model whose architecture the engine does not know may not run. `onarum rm <name>` removes it from the list and leaves the file.
 
 ## Install
 
